@@ -1,4 +1,6 @@
-# AI Connect – Smart AI Voice Calling & WhatsApp Platform
+# AI Connect – Smart AI Voice Calling & WhatsApp Platform (`AI-Connect-Platform`)
+
+An AI-powered platform that automates voice calls, WhatsApp conversations, business communication, and customer support using Gemini AI and LangGraph.
 
 **AI Connect** is a production-oriented SaaS communication platform supporting **Personal AI Assistant** and **Business AI Assistant** modes across two exclusive channels:
 1. **AI Voice Calling** (Twilio / Exotel WebSocket bidirectional audio streaming)
