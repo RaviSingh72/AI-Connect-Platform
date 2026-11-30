@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "AI Connect",
+    "slug": "ai-connect",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["android", "ios"],
+    "android": {
+      "package": "com.aiconnect.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#070b14"
+      },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.INTERNET"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#4f46e5"
+        }
+      ]
+    ]
+  }
+}
