@@ -8,7 +8,12 @@ import {
   View,
 } from "react-native";
 
-import { mobileApi, setToken } from "../services/api";
+import {
+  API_URL,
+  isProductionBackendConfigured,
+  mobileApi,
+  saveAuthSession,
+} from "../services/api";
 
 interface Props {
   onAuthenticated: () => void;
@@ -27,9 +32,9 @@ export function AuthScreen({ onAuthenticated }: Props) {
     setLoading(true);
     try {
       const res = isRegister
-        ? await mobileApi.register(fullName, email, password)
-        : await mobileApi.login(email, password);
-      await setToken(res.access_token);
+        ? await mobileApi.register(fullName.trim(), email.trim(), password)
+        : await mobileApi.login(email.trim(), password);
+      await saveAuthSession(res);
       onAuthenticated();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed");
@@ -43,6 +48,9 @@ export function AuthScreen({ onAuthenticated }: Props) {
       <Text style={styles.brand}>AI Connect</Text>
       <Text style={styles.subtitle}>
         {isRegister ? "Create Personal & Business AI Account" : "Sign in to your AI workspaces"}
+      </Text>
+      <Text style={styles.endpointHint}>
+        Backend: {isProductionBackendConfigured() ? "Railway HTTPS" : "Local/Custom"} ({API_URL})
       </Text>
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -101,7 +109,8 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   brand: { fontSize: 28, fontWeight: "700", color: "#ffffff", marginBottom: 6 },
-  subtitle: { fontSize: 14, color: "#94a3b8", marginBottom: 24 },
+  subtitle: { fontSize: 14, color: "#94a3b8", marginBottom: 6 },
+  endpointHint: { fontSize: 11, color: "#64748b", marginBottom: 20 },
   error: { color: "#fda4af", marginBottom: 12, fontSize: 13 },
   input: {
     backgroundColor: "#0f172a",

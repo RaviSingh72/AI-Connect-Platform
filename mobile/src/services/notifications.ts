@@ -13,7 +13,13 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export async function registerAndroidPushNotifications(): Promise<string | null> {
+export interface PushRegistrationResult {
+  granted: boolean;
+  token: string | null;
+  statusLabel: string;
+}
+
+export async function registerAndroidPushNotifications(): Promise<PushRegistrationResult> {
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("ai-connect-alerts", {
       name: "AI Connect Calls & WhatsApp",
@@ -30,15 +36,19 @@ export async function registerAndroidPushNotifications(): Promise<string | null>
     finalStatus = status;
   }
   if (finalStatus !== "granted") {
-    return null;
+    return { granted: false, token: null, statusLabel: "Push Permission Denied" };
   }
 
   try {
     const tokenObj = await Notifications.getDevicePushTokenAsync();
     const token = String(tokenObj.data);
     await mobileApi.registerDeviceToken(token);
-    return token;
+    return { granted: true, token, statusLabel: "FCM Push Active" };
   } catch {
-    return null;
+    return {
+      granted: true,
+      token: null,
+      statusLabel: "FCM Awaiting google-services.json",
+    };
   }
 }

@@ -41,6 +41,9 @@ next-env.d.ts
 *.pfx
 *.jks
 *.keystore
+google-services.json
+*.apk
+*.aab
 
 # IDE & OS
 .vscode/

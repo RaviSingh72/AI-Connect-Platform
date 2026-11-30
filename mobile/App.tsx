@@ -3,17 +3,31 @@ import { StatusBar } from "react-native";
 
 import { AuthScreen } from "./src/screens/AuthScreen";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
-import { getToken } from "./src/services/api";
+import { clearAuthSession, getToken, mobileApi } from "./src/services/api";
 
 export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checked, setChecked] = useState(false);
 
   useEffect(() => {
-    getToken().then((token) => {
-      setAuthenticated(Boolean(token));
-      setChecked(true);
-    });
+    async function bootstrapAuth() {
+      const token = await getToken();
+      if (!token) {
+        setAuthenticated(false);
+        setChecked(true);
+        return;
+      }
+      try {
+        await mobileApi.me();
+        setAuthenticated(true);
+      } catch {
+        await clearAuthSession();
+        setAuthenticated(false);
+      } finally {
+        setChecked(true);
+      }
+    }
+    bootstrapAuth();
   }, []);
 
   if (!checked) return null;
